@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate-key="page_title_events">الفعاليات - دليل فعاليات المدينة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl/Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* CSS موحد لزر اللغة وعرض الخطوط */
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background-color: #f8f9fa; /* خلفية موحدة */
+        }
+        
+        .lang-switcher a {
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .lang-switcher a:hover {
+            transform: scale(1.1);
+        }
+
+        .lang-switcher img {
+            width: 28px;
+            height: auto;
+            border-radius: 3px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-card.hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card.hover-lift:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+            <div class="container">
+                <a class="navbar-brand text-primary fw-bold" href="index.html">
+                    <img src="img/logo.png" alt="شعار دليل فعاليات المدينة" width="40" height="40"
+                        class="d-inline-block align-text-top me-2 rounded-circle">
+                    <span data-translate-key="navbar_brand">دليل فعاليات المدينة</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold" href="index.html" data-translate-key="nav_home">الرئيسية</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active fw-semibold" aria-current="page" href="events.html"
+                                data-translate-key="nav_events">الفعاليات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold" href="about.html" data-translate-key="nav_about">عن الدليل</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold" href="contact.html" data-translate-key="nav_contact">اتصل بنا</a>
+                        </li>
+                        <li class="nav-item d-flex align-items-center lang-switcher ms-lg-3">
+                            <a class="nav-link p-1 mx-1" onclick="setLanguage('ar')"><imgsrc="https://flagcdn.com/w40/sy.png" alt="العربية - سوريا" title="العربية"></a>
+                            <a class="nav-link p-1 mx-1" onclick="setLanguage('en')"><img
+                                    src="https://flagcdn.com/w40/us.png" alt="English - USA" title="English"></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <h1 class="text-center mb-5 display-4 fw-bolder text-primary" data-translate-key="events_h1"><i
+                class="fas fa-calendar-alt me-2"></i> جميع الفعاليات</h1>
+
+        <div class="row mb-5 p-4 bg-white rounded-4 shadow-sm align-items-center">
+            <div class="col-md-6 mb-3">
+                <div class="input-group">
+                    <input type="text" id="searchInput" class="form-control" placeholder="ابحث عن فعالية..."
+                        data-translate-key="search_placeholder">
+                    <button class="btn btn-primary" type="button" data-translate-key="search_button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <select class="form-select" id="categoryFilter">
+                    <option value="all" data-translate-key="filter_all_categories">جميع التصنيفات</option>
+                    <option value="ثقافة" data-translate-key="cat_culture">ثقافة</option>
+                    <option value="رياضة" data-translate-key="cat_sports">رياضة</option>
+                    <option value="موسيقى" data-translate-key="cat_music">موسيقى</option>
+                    <option value="تعليم" data-translate-key="cat_education">تعليم</option>
+                    <option value="ترفيه" data-translate-key="cat_entertainment">ترفيه</option>
+                </select>
+            </div>
+            <div class="col-md-3 mb-3">
+                <input type="date" class="form-control" id="dateFilter">
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="allEvents">
+             <div class="col" data-category="ثقافة">
+                <div class="card h-100 shadow-sm border-0 event-card hover-lift">
+                    <img src="img/event1.jpg" class="card-img-top object-fit-cover" alt="فعالية ثقافية"
+                        style="height: 200px;">
+                    <div class="card-body">
+                        <span class="badge bg-success-subtle text-success mb-2 fw-bold"
+                            data-translate-key="cat_culture">ثقافة</span>
+                        <h5 class="card-title fw-bold text-truncate">معرض الفن الحديث وتاريخ المدينة</h5>
+                        <p class="card-text text-muted small"><i class="fas fa-map-marker-alt me-1"></i> مركز المدينة للمعارض</p>
+                        <p class="card-text text-muted small"><i class="fas fa-clock me-1"></i> 26 أكتوبر 2025, 6:00 مساءً</p>
+                        <a href="#" class="btn btn-sm btn-outline-primary mt-2 stretched-link">التفاصيل</a>
+                    </div>
+                </div>
+            </div>
+             </div>
+
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" data-translate-key="pagination_prev">السابق</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#" data-translate-key="pagination_next">التالي</a>
+                </li>
+            </ul>
+        </nav>
+    </main><footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-primary fw-bold border-bottom border-primary pb-2" data-translate-key="navbar_brand">دليل فعاليات المدينة</h5>
+                    <p class="small text-white-75" data-translate-key="footer_platform_desc">منصة شاملة للتعريف بجميع الفعاليات والأنشطة في المدينة.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="fw-bold border-bottom border-primary pb-2" data-translate-key="footer_quick_links">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none hover-link"
+                                data-translate-key="nav_home">الرئيسية</a></li>
+                        <li><a href="events.html" class="text-white-50 text-decoration-none hover-link"
+                                data-translate-key="nav_events">الفعاليات</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none hover-link"
+                                data-translate-key="nav_about">عن الدليل</a></li>
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none hover-link"
+                                data-translate-key="nav_contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold border-bottom border-primary pb-2" data-translate-key="footer_contact_us">تواصل معنا</h5>
+                    <p class="mb-1 small text-white-75" data-translate-key="footer_email"><i class="fas fa-envelope text-primary me-2"></i> البريد
+                        الإلكتروني: info@cityevents.com</p>
+                    <p class="mb-3 small text-white-75" data-translate-key="footer_phone"><i class="fas fa-phone text-primary me-2"></i> الهاتف:
+                        0123456789</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white-50 me-3 h4 hover-scale"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white-50 me-3 h4 hover-scale"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white-50 h4 hover-scale"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="text-info my-4">
+            <div class="text-center small text-white-50">
+                <p class="mb-1" data-translate-key="footer_copyright">© 2025 دليل فعاليات المدينة. جميع الحقوق محفوظة.</p>
+                <p class="mb-1" data-translate-key="footer_project_info">تم إنشاء هذا الموقع كجزء من مشروع مقرر BWP401</p>
+                <p data-translate-key="footer_team_members">فريق العمل: [أسماء الطلاب]</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        const translations = {
+            ar: {
+                page_title_events: "الفعاليات - دليل فعاليات المدينة",
+                navbar_brand: "دليل فعاليات المدينة",
+                nav_home: "الرئيسية",
+                nav_events: "الفعاليات",
+                nav_about: "عن الدليل",
+                nav_contact: "اتصل بنا",
+                events_h1: "جميع الفعاليات",search_placeholder: "ابحث عن فعالية...",
+                search_button: "بحث",
+                filter_all_categories: "جميع التصنيفات",
+                cat_culture: "ثقافة",
+                cat_sports: "رياضة",
+                cat_music: "موسيقى",
+                cat_education: "تعليم",
+                cat_entertainment: "ترفيه",
+                pagination_prev: "السابق",
+                pagination_next: "التالي",
+                footer_platform_desc: "منصة شاملة للتعريف بجميع الفعاليات والأنشطة في المدينة.",
+                footer_quick_links: "روابط سريعة",
+                footer_contact_us: "تواصل معنا",
+                footer_email: "البريد الإلكتروني: info@cityevents.com",
+                footer_phone: "الهاتف: 0123456789",
+                footer_copyright: "© 2025 دليل فعاليات المدينة. جميع الحقوق محفوظة.",
+                footer_project_info: "تم إنشاء هذا الموقع كجزء من مشروع مقرر BWP401",
+                footer_team_members: "فريق العمل: [أسماء الطلاب]",
+            },
+            en: {
+                page_title_events: "Events - City Events Guide",
+                navbar_brand: "City Events Guide",
+                nav_home: "Home",
+                nav_events: "Events",
+                nav_about: "About",
+                nav_contact: "Contact Us",
+                events_h1: "All Events",
+                search_placeholder: "Search for an event...",
+                search_button: "Search",
+                filter_all_categories: "All Categories",
+                cat_culture: "Culture",
+                cat_sports: "Sports",
+                cat_music: "Music",
+                cat_education: "Education",
+                cat_entertainment: "Entertainment",
+                pagination_prev: "Previous",
+                pagination_next: "Next",
+                footer_platform_desc: "A comprehensive platform to introduce all events and activities in the city.",
+                footer_quick_links: "Quick Links",
+                footer_contact_us: "Contact Us",
+                footer_email: "Email: info@cityevents.com",
+                footer_phone: "Phone: 0123456789",
+                footer_copyright: "© 2025 City Events Guide. All rights reserved.",
+                footer_project_info: "This website was created as part of the BWP401 course project.",
+                footer_team_members: "Team Members: [Student Names]",
+            }
+        };
+
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-translate-key]').forEach(element => {
+                const key = element.getAttribute('data-translate-key');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+                        element.setAttribute('placeholder', translations[lang][key]);
+                    } else {
+                        element.innerHTML = translations[lang][key];
+                    }
+                }
+            });
+
+            document.querySelectorAll('option[data-translate-key]').forEach(element => {
+                const key = element.getAttribute('data-translate-key');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            const html = document.documentElement;
+            html.setAttribute('lang', lang);
+            html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+            localStorage.setItem('language', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('language') || 'ar';
+            setLanguage(savedLang);
+        });
+    </script>
+</body>
+
+</html>

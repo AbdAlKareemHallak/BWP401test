@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate-key="page_title_contact">اتصل بنا - دليل فعاليات المدينة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl/Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* CSS موحد لزر اللغة وعرض الخطوط */
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .lang-switcher a {
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .lang-switcher a:hover {
+            transform: scale(1.1);
+        }
+
+        .lang-switcher img {
+            width: 28px;
+            height: auto;
+            border-radius: 3px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* تحسين مظهر أزرار التواصل الاجتماعي */
+        .btn-social {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .btn-social:hover {
+            background-color: var(--bs-primary) !important;
+            color: #fff !important;
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+            <div class="container">
+                <a class="navbar-brand text-primary fw-bold" href="index.html">
+                    <img src="img/logo.png" alt="شعار دليل فعاليات المدينة" width="40" height="40"
+                        class="d-inline-block align-text-top me-2 rounded-circle">
+                    <span data-translate-key="navbar_brand">دليل فعاليات المدينة</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold" href="index.html" data-translate-key="nav_home">الرئيسية</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold" href="events.html"
+                                data-translate-key="nav_events">الفعاليات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold" href="about.html" data-translate-key="nav_about">عن الدليل</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active fw-semibold" aria-current="page" href="contact.html"data-translate-key="nav_contact">اتصل بنا</a>
+                        </li>
+                        <li class="nav-item d-flex align-items-center lang-switcher ms-lg-3">
+                            <a class="nav-link p-1 mx-1" onclick="setLanguage('ar')"><img
+                                    src="https://flagcdn.com/w40/sy.png" alt="العربية - سوريا" title="العربية"></a>
+                            <a class="nav-link p-1 mx-1" onclick="setLanguage('en')"><img
+                                    src="https://flagcdn.com/w40/us.png" alt="English - USA" title="English"></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <h1 class="text-center mb-5 display-4 fw-bolder text-primary" data-translate-key="contact_h1"><i
+                class="fas fa-headset me-2"></i> اتصل بنا</h1>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-primary text-white p-3 rounded-top-3" data-translate-key="form_header">
+                        <h5 class="card-title mb-0 fw-bold"><i class="fas fa-paper-plane me-2"></i> أرسل رسالة</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div id="formMessages"></div>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-semibold"
+                                    data-translate-key="form_label_name">الاسم الكامل</label>
+                                <input type="text" class="form-control" id="name" data-translate-key="form_input_name" placeholder="أدخل اسمك بالكامل..." required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-semibold"
+                                    data-translate-key="form_label_email">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="email" data-translate-key="form_input_email" placeholder="أدخل بريدك الإلكتروني..." required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label fw-semibold"
+                                    data-translate-key="form_label_subject">الموضوع</label>
+                                <select class="form-select" id="subject">
+                                    <option value="استفسار" data-translate-key="subject_inquiry">استفسار عام</option>
+                                    <option value="مقترح" data-translate-key="subject_suggestion">مقترح</option>
+                                    <option value="شكوى" data-translate-key="subject_complaint">شكوى</option>
+                                    <option value="فعالية" data-translate-key="subject_event_add">إضافة فعالية</option>
+                                    <option value="تعاون" data-translate-key="subject_collaboration">فرص تعاون</option>
+                                    <option value="أخرى" data-translate-key="subject_other">أخرى</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label fw-semibold"
+                                    data-translate-key="form_label_message">الرسالة</label>
+                                <textarea class="form-control" id="message" rows="5" data-translate-key="form_input_message" placeholder="اكتب رسالتك هنا..." required></textarea>
+                            </div><button type="submit" class="btn btn-primary btn-lg w-100 mt-3 fw-bold"
+                                data-translate-key="form_submit_button">إرسال الرسالة</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-primary text-white p-3 rounded-top-3" data-translate-key="contact_info_header">
+                        <h5 class="card-title mb-0 fw-bold"><i class="fas fa-info-circle me-2"></i> معلومات التواصل</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-3 small" data-translate-key="contact_info_email"><i
+                                class="fas fa-envelope me-2 text-primary"></i> <strong>البريد الإلكتروني:</strong> <span
+                                class="text-dark">info@cityevents.com</span></p>
+                        <p class="mb-3 small" data-translate-key="contact_info_phone"><i
+                                class="fas fa-phone me-2 text-primary"></i> <strong>الهاتف:</strong> <span
+                                class="text-dark">0123456789</span></p>
+                        <p class="mb-0 small" data-translate-key="contact_info_address"><i
+                                class="fas fa-map-marker-alt me-2 text-primary"></i> <strong>العنوان:</strong> <span
+                                class="text-dark">المدينة - الحي - الشارع الرئيسي</span></p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-primary text-white p-3 rounded-top-3" data-translate-key="social_header">
+                        <h5 class="card-title mb-0 fw-bold"><i class="fas fa-share-alt me-2"></i> وسائل التواصل الاجتماعي</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-around">
+                            <a href="#" class="btn btn-outline-primary btn-social">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-primary btn-social">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-primary btn-social">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="btn btn-outline-primary btn-social">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white p-3 rounded-top-3" data-translate-key="hours_header">
+                        <h5 class="card-title mb-0 fw-bold"><i class="fas fa-business-time me-2"></i> أوقات العمل</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-1 small" data-translate-key="hours_weekday"><strong>الأحد - الخميس:</strong> <span class="float-start text-dark">8:00 ص - 4:00 م</span></p>
+                        <p class="mb-0 small" data-translate-key="hours_weekend"><strong>الجمعة والسبت:</strong> <span class="float-start text-dark">مغلق</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-5 shadow-sm border-0">
+            <div class="card-header bg-primary text-white p-3 rounded-top-3" data-translate-key="map_header"><h5 class="card-title mb-0 fw-bold"><i class="fas fa-map me-2"></i> خريطة الموقع</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="ratio ratio-16x9">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.231831553158!2d46.67278227599606!3d24.831122277956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2ee3e9c2e7c2b5%3A0x2d3d2e3d3e3d3e3d!2sRiyadh%2C%20Saudi%20Arabia!5e0!3m2!1sen!2sus!4v1633456789012!5m2!1sen!2sus" width="600" height="450"
+                        style="border:0;" allowfullscreen="" loading="lazy" data-translate-key="map_iframe_title"></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-primary fw-bold border-bottom border-primary pb-2" data-translate-key="navbar_brand">دليل فعاليات المدينة</h5>
+                    <p class="small text-white-75" data-translate-key="footer_platform_desc">منصة شاملة للتعريف بجميع الفعاليات والأنشطة في المدينة.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="fw-bold border-bottom border-primary pb-2" data-translate-key="footer_quick_links">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none hover-link"
+                                data-translate-key="nav_home">الرئيسية</a></li>
+                        <li><a href="events.html" class="text-white-50 text-decoration-none hover-link"
+                                data-translate-key="nav_events">الفعاليات</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none hover-link"
+                                data-translate-key="nav_about">عن الدليل</a></li>
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none hover-link"
+                                data-translate-key="nav_contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold border-bottom border-primary pb-2" data-translate-key="footer_contact_us">تواصل معنا</h5>
+                    <p class="mb-1 small text-white-75" data-translate-key="footer_email"><i class="fas fa-envelope text-primary me-2"></i> البريد
+                        الإلكتروني: info@cityevents.com</p>
+                    <p class="mb-3 small text-white-75" data-translate-key="footer_phone"><i class="fas fa-phone text-primary me-2"></i> الهاتف:
+                        0123456789</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white-50 me-3 h4 hover-scale"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white-50 me-3 h4 hover-scale"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white-50 h4 hover-scale"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="text-info my-4">
+            <div class="text-center small text-white-50">
+                <p class="mb-1" data-translate-key="footer_copyright">© 2025 دليل فعاليات المدينة. جميع الحقوق محفوظة.</p>
+                <p class="mb-1" data-translate-key="footer_project_info">تم إنشاء هذا الموقع كجزء من مشروع مقرر BWP401</p>
+                <p data-translate-key="footer_team_members">فريق العمل: [أسماء الطلاب]</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        const translations = {
+            ar: {
+                page_title_contact: "اتصل بنا - دليل فعاليات المدينة",
+                navbar_brand: "دليل فعاليات المدينة",
+                nav_home: "الرئيسية",
+                nav_events: "الفعاليات",
+                nav_about: "عن الدليل",
+                nav_contact: "اتصل بنا",
+                contact_h1: "اتصل بنا",
+                form_header: "أرسل رسالة",
+                form_label_name: "الاسم الكامل",
+                form_input_name: "أدخل اسمك بالكامل...",
+                form_label_email: "البريد الإلكتروني",
+                form_input_email: "أدخل بريدك الإلكتروني...",
+                form_label_subject: "الموضوع",
+                form_label_message: "الرسالة",
+                form_input_message: "اكتب رسالتك هنا...",
+                subject_inquiry: "استفسار عام",
+                subject_suggestion: "مقترح",
+                subject_complaint: "شكوى",
+                subject_event_add: "إضافة فعالية",
+                subject_collaboration: "فرص تعاون",
+                subject_other: "أخرى",
+                form_submit_button: "إرسال الرسالة",
+                contact_info_header: "معلومات التواصل",
+                contact_info_email: "البريد الإلكتروني:",
+                contact_info_phone: "الهاتف:",
+                contact_info_address: "العنوان:",
+                social_header: "وسائل التواصل الاجتماعي",
+                hours_header: "أوقات العمل",
+                hours_weekday: "الأحد - الخميس:",
+                hours_weekend: "الجمعة والسبت:",
+                map_header: "خريطة الموقع",
+                map_iframe_title: "خريطة الموقع",
+                footer_platform_desc: "منصة شاملة للتعريف بجميع الفعاليات والأنشطة في المدينة.",
+                footer_quick_links: "روابط سريعة",
+                footer_contact_us: "تواصل معنا",
+                footer_email: "البريد الإلكتروني: info@cityevents.com",
+                footer_phone: "الهاتف: 0123456789",
+                footer_copyright: "© 2025 دليل فعاليات المدينة. جميع الحقوق محفوظة.",
+                footer_project_info: "تم إنشاء هذا الموقع كجزء من مشروع مقرر BWP401",
+                footer_team_members: "فريق العمل: [أسماء الطلاب]",
+            },
+            en: {
+                page_title_contact: "Contact Us - City Events Guide",
+                navbar_brand: "City Events Guide",
+                nav_home: "Home",
+                nav_events: "Events",
+                nav_about: "About",
+                nav_contact: "Contact Us",
+                contact_h1: "Contact Us",
+                form_header: "Send a Message",
+                form_label_name: "Full Name",
+                form_input_name: "Enter your full name...",
+                form_label_email: "Email Address",
+                form_input_email: "Enter your email address...",
+                form_label_subject: "Subject",
+                form_label_message: "Message",
+                form_input_message: "Write your message here...",
+                subject_inquiry: "General Inquiry",
+                subject_suggestion: "Suggestion",
+                subject_complaint: "Complaint",
+                subject_event_add: "Add Event",
+                subject_collaboration: "Collaboration Opportunities",
+                subject_other: "Other",
+                form_submit_button: "Send Message",
+                contact_info_header: "Contact Information",
+                contact_info_email: "Email:",contact_info_phone: "Phone:",
+                contact_info_address: "Address:",
+                social_header: "Social Media",
+                hours_header: "Working Hours",
+                hours_weekday: "Sunday - Thursday:",
+                hours_weekend: "Friday and Saturday:",
+                map_header: "Location Map",
+                map_iframe_title: "Location Map",
+                footer_platform_desc: "A comprehensive platform to introduce all events and activities in the city.",
+                footer_quick_links: "Quick Links",
+                footer_contact_us: "Contact Us",
+                footer_email: "Email: info@cityevents.com",
+                footer_phone: "Phone: 0123456789",
+                footer_copyright: "© 2025 City Events Guide. All rights reserved.",
+                footer_project_info: "This website was created as part of the BWP401 course project.",
+                footer_team_members: "Team Members: [Student Names]",
+            }
+        };
+
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-translate-key]').forEach(element => {
+                const key = element.getAttribute('data-translate-key');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'INPUT' && element.hasAttribute('placeholder')) {
+                        element.setAttribute('placeholder', translations[lang][key]);
+                    } else if (element.tagName === 'TEXTAREA' && element.hasAttribute('placeholder')) {
+                        element.setAttribute('placeholder', translations[lang][key]);
+                    } else if (element.tagName === 'P' && element.children.length > 0 && element.querySelector('i')) {
+                         // لمعلومات التواصل
+                        const icon = element.querySelector('i').outerHTML;
+                        const strongText = element.querySelector('strong').outerHTML;
+                        const spanText = element.querySelector('span') ? element.querySelector('span').outerHTML : '';
+                        element.innerHTML = icon + ' ' + strongText.replace(element.querySelector('strong').textContent, translations[lang][key]) + (spanText ? ' ' + spanText : '');
+                    } else if (element.tagName === 'P' && element.children.length > 0 && element.querySelector('strong')) {
+                        // لأوقات العمل
+                        const strong = element.querySelector('strong').outerHTML;
+                        const span = element.querySelector('span') ? element.querySelector('span').outerHTML : '';
+                        element.innerHTML = strong.replace(element.querySelector('strong').textContent, translations[lang][key]) + (span ? ' ' + span : '');
+                    }
+                     else {
+                        element.innerHTML = translations[lang][key];
+                    }
+                }
+            });
+
+            document.querySelectorAll('option[data-translate-key]').forEach(element => {
+                const key = element.getAttribute('data-translate-key');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            const html = document.documentElement;
+            html.setAttribute('lang', lang);
+            html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+            localStorage.setItem('language', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('language') || 'ar';
+            setLanguage(savedLang);
+        });
+    </script>
+</body>
+
+</html>
